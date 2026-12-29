@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "pixi.js": "^8.24.0",
+    "playwright": "1.56",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  },
+  "name": "void-survivor",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "node build.mjs",
+    "release": "node build.mjs && node publish.mjs",
+    "check": "tsc --noEmit --skipLibCheck --module esnext --moduleResolution bundler --target es2022 main.ts"
+  }
+}

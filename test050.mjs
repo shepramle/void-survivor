@@ -1,0 +1,31 @@
+import {chromium} from 'playwright'
+import {pathToFileURL} from 'url'
+import assert from 'node:assert/strict'
+const b=await chromium.launch()
+try{
+const p=await b.newPage({viewport:{width:960,height:640}})
+p.setDefaultTimeout(4500)
+p.on('pageerror',e=>console.log(e.message.slice(0,150)))
+const click=a=>p.locator('[data-a="'+a+'"]:visible').last().click()
+const read=()=>p.evaluate(()=>localStorage.void01)
+await p.goto(pathToFileURL('Void Survivor.html').href)
+await p.waitForSelector('#splash',{state:'hidden'})
+await p.screenshot({path:'menu050.png'})
+await click('settings');await click('detail');await click('guide')
+await p.locator('[data-mix=sensitivity]').press('End')
+await p.waitForTimeout(420);await p.screenshot({path:'options050.png'})
+await click('home');const before=await read()
+await click('learn')
+await p.keyboard.down('d');await p.waitForSelector('#coach[data-step="1"]');await p.keyboard.up('d')
+await p.waitForSelector('#coach[data-step="2"]')
+await p.screenshot({path:'training050.png'})
+await p.keyboard.down('d');await p.waitForSelector('.cards');await p.keyboard.up('d')
+await p.locator('.cards button').first().click()
+await p.waitForTimeout(2000)
+await p.keyboard.down('w');await p.waitForSelector('.trained');await p.keyboard.up('w')
+assert.equal(await read(),before)
+await click('start');await p.waitForTimeout(300)
+console.log(await p.innerText('#hud'),JSON.parse(before).sensitivity)
+await click('pause');await click('end')
+assert.equal(JSON.parse(await read()).runs,1)
+}finally{await b.close()}
